@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台股收盤報告 — 2026/12/09</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg-start:#1a1a2e; --bg-mid:#16213e; --bg-end:#0f3460;
+  --card-bg:rgba(255,255,255,0.06); --card-border:rgba(255,255,255,0.08);
+  --text:#fff; --text-dim:#a8b2d1; --text-muted:#6e7891;
+  --accent:#64ffda; --red:#ff6b6b; --green:#51cf66; --orange:#ffa94d;
+  --note-bg:rgba(100,255,218,0.06);
+}
+html,body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  background:linear-gradient(135deg,var(--bg-start) 0%,var(--bg-mid) 50%,var(--bg-end) 100%);
+  min-height:100vh; color:var(--text); -webkit-font-smoothing:antialiased; line-height:1.6;
+}
+.container{max-width:920px;margin:0 auto;padding:24px 16px 60px;}
+header{text-align:center;padding:28px 0 20px;}
+.back-link{display:inline-block;color:var(--text-dim);text-decoration:none;font-size:13px;margin-bottom:16px;}
+.back-link:hover{color:var(--accent);}
+h1{font-size:26px;font-weight:700;letter-spacing:-0.3px;margin-bottom:4px;}
+.report-date{color:var(--text-dim);font-size:14px;margin-bottom:6px;}
+
+/* Data reference notice banner */
+.data-ref-banner{
+  background:rgba(255,169,77,0.10);border:1px solid rgba(255,169,77,0.25);
+  border-radius:10px;padding:10px 16px;margin:0 0 16px;
+  font-size:12px;color:var(--orange);text-align:center;
+}
+.data-ref-banner strong{color:var(--orange);}
+
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0;}
+.sum-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:16px;backdrop-filter:blur(10px);}
+.sum-card .label{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;}
+.sum-card .value{font-size:22px;font-weight:700;}
+.sum-card .change{font-size:13px;font-weight:600;margin-top:4px;}
+.up{color:var(--green);} .down{color:var(--red);} .flat{color:var(--text-dim);}
+.arrow-cell{text-align:center;font-size:16px;font-weight:700;}
+section{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:20px;margin-bottom:16px;backdrop-filter:blur(10px);}
+section h2{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--card-border);}
+section h2 .num{background:var(--accent);color:#0f3460;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+section p{color:var(--text-dim);font-size:14px;margin-bottom:8px;}
+section p strong{color:var(--text);}
+section ul{padding-left:20px;color:var(--text-dim);font-size:14px;}
+section ul li{margin-bottom:5px;}
+section ul li strong{color:var(--text);}
+.subheading{color:var(--accent);font-size:13px;font-weight:600;margin:14px 0 6px;padding:4px 10px;background:rgba(100,255,218,0.06);border-radius:6px;display:inline-block;}
+.table-wrap{overflow-x:auto;margin:6px -4px;-webkit-overflow-scrolling:touch;}
+table{width:100%;min-width:520px;border-collapse:collapse;font-size:13px;}
+thead th{background:rgba(100,255,218,0.08);color:var(--accent);font-weight:600;padding:9px 10px;text-align:left;font-size:12px;letter-spacing:0.3px;border-bottom:1px solid var(--card-border);}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--card-border);color:var(--text-dim);}
+tbody td:first-child{color:var(--text);font-weight:600;}
+tbody tr:hover{background:rgba(255,255,255,0.03);}
+tbody tr:last-child td{border-bottom:none;}
+td.num{text-align:right;font-variant-numeric:tabular-nums;}
+.ticker{color:var(--accent)!important;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:12px;}
+.vol-cell{color:var(--text-muted);font-size:12px;}
+.pos-bar-wrap{display:flex;align-items:center;gap:6px;min-width:80px;}
+.pos-bar{height:5px;background:rgba(255,255,255,0.1);border-radius:3px;flex:1;overflow:hidden;}
+.pos-bar-fill{height:100%;background:var(--accent);border-radius:3px;}
+.pos-pct{font-size:10px;color:var(--text-muted);white-space:nowrap;}
+
+/* Institutional & margin cards */
+.inst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
+.inst-card{background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:10px;padding:12px;text-align:center;}
+.inst-card .inst-label{font-size:11px;color:var(--text-muted);margin-bottom:4px;}
+.inst-card .inst-val{font-size:16px;font-weight:700;}
+.margin-row{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-size:13px;color:var(--text-dim);}
+.margin-row span strong{color:var(--text);}
+
+.risk-box{background:rgba(255,107,107,0.08);border-left:3px solid var(--red);padding:12px 14px;border-radius:6px;margin-top:10px;}
+.watch-box{background:rgba(255,169,77,0.08);border-left:3px solid var(--orange);padding:12px 14px;border-radius:6px;margin-top:10px;}
+.suggest-box{background:rgba(100,255,218,0.08);border-left:3px solid var(--accent);padding:12px 14px;border-radius:6px;margin-top:10px;}
+.risk-box h3,.watch-box h3,.suggest-box h3{font-size:13px;font-weight:700;margin-bottom:6px;}
+.risk-box h3{color:var(--red);} .watch-box h3{color:var(--orange);} .suggest-box h3{color:var(--accent);}
+.risk-box ol,.watch-box ul{margin-left:18px;color:var(--text-dim);font-size:13px;}
+.risk-box ol li,.watch-box ul li{margin-bottom:5px;}
+.suggest-box p{font-size:13px;color:var(--text);margin:0;}
+.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.sources a{background:rgba(100,255,218,0.08);color:var(--accent);padding:6px 12px;border-radius:20px;font-size:12px;text-decoration:none;border:1px solid rgba(100,255,218,0.2);}
+.sources a:hover{background:rgba(100,255,218,0.15);}
+.notice{font-size:11px;color:var(--text-muted);text-align:center;margin-top:12px;padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;}
+footer{text-align:center;margin-top:24px;padding:16px 0;color:var(--text-muted);font-size:11px;border-top:1px solid var(--card-border);}
+@media(max-width:600px){
+  .inst-grid{grid-template-columns:1fr 1fr;}
+  h1{font-size:22px;} .sum-card .value{font-size:18px;} section{padding:16px;} section h2{font-size:15px;} table{font-size:12px;} thead th,tbody td{padding:7px 8px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <a href="/daily-stock-reports/index.html" class="back-link">← 回首頁</a>
+    <h1>📊 台股收盤報告</h1>
+    <div class="report-date">2026/12/09（週三）· Taipei, TW</div>
+    <div style="margin-top:6px;"><span style="background:rgba(100,255,218,0.15);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;">📊 收盤總結</span></div>
+  </header>
+
+  
+  <div class="data-ref-banner">
+    📋 本報告資料截至 <strong>2026/12/09（週三）收盤</strong>，供 2026/12/09 今日收盤後回顧與明日盤前參考。即時數據請以交易所為準。
+  </div>
+
+  
+  <div class="summary">
+    
+    <div class="sum-card">
+      <div class="label">🇹🇼 TAIEX 加權指數</div>
+      <div class="value">38,886.28</div>
+      <div class="change down">▼ -2,077.18 (-5.07%)</div>
+    </div>
+  </div>
+
+  
+  
+
+  
+  <section>
+    <h2><span class="num">1</span>台灣股市 TAIEX</h2>
+    <p>今日台股加權指數慘遭重挫，收盤大跌 5.07%，報 38,886.28 點。市場遭遇全面性空襲，權值股與高價千金股集體崩跌，權王台積電跌幅達 5.31%，台達電、健策、富世達等多檔個股亮燈跌停，賣壓全面擴散至電子與傳產族群。</p>
+    <p><strong>走勢重點：</strong></p>
+    <ul><li>權值股領跌：台積電（2330.TW）重挫 5.31%，收在 2,140.00 元，成交量 34.6M；鴻海（2317.TW）下跌 4.04%，收 214.00 元，成交量 32.2M；聯發科（2454.TW）跌 3.25%，收 3,725.00 元。</li><li>高價千金股與散熱族群血崩：奇鋐（3017.TW）跌停收 2,570.00 元，健策（3532.TW）跌停收 4,590.00 元，穎崴（6515.TW）跌 9.99% 收 3,515.00 元，富世達（6805.TW）跌停收 1,710.00 元。</li><li>電子零組件與 PCB 災情慘重：台達電（2308.TW）跌停收 1,080.00 元，南電（8046.TW）跌停收 675.00 元，大立光相關供應鏈大量（3167.TW）跌 9.99% 收 640.00 元。</li><li>傳產與其他族群同步跌停：台玻（1802.TW）大跌 9.97% 收 59.60 元，成交量高達 94.9M；金寶（2312.TW）跌停收 25.65 元，成交量 32.1M。</li><li>廣達相對抗跌：AI 代工大廠廣達（2382.TW）今日跌幅相對較輕，僅下跌 2.96%，收在 262.00 元，成交量 9.9M。</li></ul>
+
+    
+    
+
+    
+    
+    <p style="margin-top:12px;"><strong>📊 融資融券餘額</strong></p>
+    <div class="margin-row">
+      <span>融資餘額: <strong>0 千股</strong>
+        <span class="up">(—)</span>
+      </span>
+      <span>融券餘額: <strong>0 千股</strong>
+        <span class="up">(—)</span>
+      </span>
+    </div>
+    
+    <p style="font-size:13px;color:var(--text-dim);">融資餘額為 0 千股（變動 —），融券餘額為 0 千股（變動 —），數據暫未更新，散戶槓桿數據待官方後續揭露。</p>
+    
+
+    
+    
+    <p style="margin-top:12px;"><strong>📊 市場廣度（漲跌家數）</strong></p>
+    <div style="display:flex;gap:16px;margin:8px 0;font-size:14px;">
+      <span class="up">▲ 上漲 — 家</span>
+      <span class="down">▼ 下跌 — 家</span>
+      <span class="flat">→ 持平 — 家</span>
+    </div>
+    
+    
+  </section>
+
+  
+  
+  <section>
+    <h2><span class="num">2</span>ETF 每日精選</h2>
+    <p>依今日市場走勢輪動挑選，每日非核心標的自動更換避免重複。</p>
+
+    
+    <div class="subheading">🇹🇼 台灣 ETF（每日動態輪動 · 25 檔）</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>代號</th><th>名稱</th><th class="num">收盤價</th><th class="num">漲跌幅</th><th class="num">成交量</th><th class="num">規模</th><th class="num">配息率</th><th>類型</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td class="ticker">00878</td>
+            <td>國泰永續高股息</td>
+            <td class="num">28.38</td>
+            <td class="num down">-3.01%</td>
+            <td class="num vol-cell">73.6M</td>
+            <td class="num vol-cell">6661億</td>
+            <td class="num up">7.1%</td>
+            <td>ESG 高息</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">0056</td>
+            <td>元大高股息</td>
+            <td class="num">46.57</td>
+            <td class="num down">-3.42%</td>
+            <td class="num vol-cell">66.7M</td>
+            <td class="num vol-cell">8287億</td>
+            <td class="num up">8.8%</td>
+            <td>高股息</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">0050</td>
+            <td>元大台灣50</td>
+            <td class="num">91.65</td>
+            <td class="num down">-4.93%</td>
+            <td class="num vol-cell">218.1M</td>
+            <td class="num vol-cell">2.4兆</td>
+            <td class="num up">1.5%</td>
+            <td>大盤</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00406A</td>
+            <td>主動中信台灣收益</td>
+            <td class="num">6.47</td>
+            <td class="num down">-7.44%</td>
+            <td class="num vol-cell">1.2B</td>
+            <td class="num vol-cell">1302億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00996A</td>
+            <td>主動兆豐台灣豐收</td>
+            <td class="num">9.52</td>
+            <td class="num down">-7.48%</td>
+            <td class="num vol-cell">5.9M</td>
+            <td class="num vol-cell">53億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00419A</td>
+            <td>主動施羅德AI台股</td>
+            <td class="num">10.42</td>
+            <td class="num down">-7.54%</td>
+            <td class="num vol-cell">1.1M</td>
+            <td class="num vol-cell">—</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00405A</td>
+            <td>主動富邦台灣龍耀</td>
+            <td class="num">6.37</td>
+            <td class="num down">-7.55%</td>
+            <td class="num vol-cell">52.0M</td>
+            <td class="num vol-cell">208億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00980A</td>
+            <td>主動野村臺灣優選</td>
+            <td class="num">17.70</td>
+            <td class="num down">-7.57%</td>
+            <td class="num vol-cell">19.9M</td>
+            <td class="num vol-cell">179億</td>
+            <td class="num up">7.9%</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00400A</td>
+            <td>主動國泰動能高息</td>
+            <td class="num">11.00</td>
+            <td class="num down">-7.64%</td>
+            <td class="num vol-cell">46.3M</td>
+            <td class="num vol-cell">298億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00416A</td>
+            <td>主動台新臺灣中小</td>
+            <td class="num">7.81</td>
+            <td class="num down">-7.68%</td>
+            <td class="num vol-cell">20.9M</td>
+            <td class="num vol-cell">86億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00982A</td>
+            <td>主動群益台灣強棒</td>
+            <td class="num">15.93</td>
+            <td class="num down">-7.71%</td>
+            <td class="num vol-cell">29.4M</td>
+            <td class="num vol-cell">454億</td>
+            <td class="num up">9.7%</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00994A</td>
+            <td>主動第一金台股優</td>
+            <td class="num">12.00</td>
+            <td class="num down">-7.76%</td>
+            <td class="num vol-cell">2.9M</td>
+            <td class="num vol-cell">37億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">009828</td>
+            <td>中信台日韓PCB</td>
+            <td class="num">6.88</td>
+            <td class="num down">-7.77%</td>
+            <td class="num vol-cell">67.2M</td>
+            <td class="num vol-cell">117億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00995A</td>
+            <td>主動中信台灣卓越</td>
+            <td class="num">12.05</td>
+            <td class="num down">-7.80%</td>
+            <td class="num vol-cell">8.2M</td>
+            <td class="num vol-cell">41億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00415A</td>
+            <td>主動群益核心50</td>
+            <td class="num">6.96</td>
+            <td class="num down">-7.81%</td>
+            <td class="num vol-cell">33.2M</td>
+            <td class="num vol-cell">125億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00993A</td>
+            <td>主動安聯台灣</td>
+            <td class="num">9.48</td>
+            <td class="num down">-7.87%</td>
+            <td class="num vol-cell">15.0M</td>
+            <td class="num vol-cell">90億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00981A</td>
+            <td>主動統一台股增長</td>
+            <td class="num">21.30</td>
+            <td class="num down">-7.91%</td>
+            <td class="num vol-cell">434.5M</td>
+            <td class="num vol-cell">2652億</td>
+            <td class="num up">6.3%</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00418A</td>
+            <td>主動復華台灣新星</td>
+            <td class="num">8.45</td>
+            <td class="num down">-8.65%</td>
+            <td class="num vol-cell">34.5M</td>
+            <td class="num vol-cell">96億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00991A</td>
+            <td>主動復華未來50</td>
+            <td class="num">12.15</td>
+            <td class="num down">-8.65%</td>
+            <td class="num vol-cell">142.5M</td>
+            <td class="num vol-cell">673億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00992A</td>
+            <td>主動群益科技創新</td>
+            <td class="num">12.38</td>
+            <td class="num down">-8.70%</td>
+            <td class="num vol-cell">101.2M</td>
+            <td class="num vol-cell">441億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00987A</td>
+            <td>主動台新優勢成長</td>
+            <td class="num">11.97</td>
+            <td class="num down">-8.83%</td>
+            <td class="num vol-cell">9.1M</td>
+            <td class="num vol-cell">21億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00675L</td>
+            <td>富邦臺灣加權正2</td>
+            <td class="num">207.60</td>
+            <td class="num down">-9.56%</td>
+            <td class="num vol-cell">4.4M</td>
+            <td class="num vol-cell">348億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00663L</td>
+            <td>國泰臺灣加權正2</td>
+            <td class="num">69.25</td>
+            <td class="num down">-9.71%</td>
+            <td class="num vol-cell">15.9M</td>
+            <td class="num vol-cell">148億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00685L</td>
+            <td>群益臺灣加權正2</td>
+            <td class="num">7.98</td>
+            <td class="num down">-9.73%</td>
+            <td class="num vol-cell">716.4M</td>
+            <td class="num vol-cell">896億</td>
+            <td class="num ">—</td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">00631L</td>
+            <td>元大台灣50正2</td>
+            <td class="num">24.70</td>
+            <td class="num down">-9.79%</td>
+            <td class="num vol-cell">709.8M</td>
+            <td class="num vol-cell">2877億</td>
+            <td class="num ">—</td>
+            <td>槓桿</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+
+    
+  </section>
+  
+
+  
+  
+  <section>
+    <h2><span class="num">3</span>台股重點股</h2>
+
+    
+
+    <div class="subheading">🇹🇼 TAIEX（依漲跌幅 · 25 檔）</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>代號</th><th>名稱</th><th class="num">收盤價(TWD)</th><th class="num">漲跌幅</th><th class="num">成交量</th><th>52週位置</th><th>產業</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td class="ticker">2382</td>
+            <td>廣達</td>
+            <td class="num">262.00</td>
+            <td class="num down">-2.96%</td>
+            <td class="num vol-cell">9.9M</td>
+            <td>
+              —
+            </td>
+            <td>伺服器</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">2454</td>
+            <td>聯發科</td>
+            <td class="num">3,725.00</td>
+            <td class="num down">-3.25%</td>
+            <td class="num vol-cell">9.9M</td>
+            <td>
+              —
+            </td>
+            <td>IC 設計</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">2317</td>
+            <td>鴻海</td>
+            <td class="num">214.00</td>
+            <td class="num down">-4.04%</td>
+            <td class="num vol-cell">32.2M</td>
+            <td>
+              —
+            </td>
+            <td>AI 伺服器</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">2330</td>
+            <td>台積電</td>
+            <td class="num">2,140.00</td>
+            <td class="num down">-5.31%</td>
+            <td class="num vol-cell">34.6M</td>
+            <td>
+              —
+            </td>
+            <td>半導體</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">1802</td>
+            <td>台玻</td>
+            <td class="num">59.60</td>
+            <td class="num down">-9.97%</td>
+            <td class="num vol-cell">94.9M</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">6278</td>
+            <td>台表科</td>
+            <td class="num">171.50</td>
+            <td class="num down">-9.97%</td>
+            <td class="num vol-cell">5.2M</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">3017</td>
+            <td>奇鋐</td>
+            <td class="num">2,570.00</td>
+            <td class="num down">-9.98%</td>
+            <td class="num vol-cell">3.0M</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">3026</td>
+            <td>禾伸堂</td>
+            <td class="num">419.50</td>
+            <td class="num down">-9.98%</td>
+            <td class="num vol-cell">4.8M</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">6715</td>
+            <td>嘉基</td>
+            <td class="num">275.00</td>
+            <td class="num down">-9.98%</td>
+            <td class="num vol-cell">252K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">7711</td>
+            <td>永擎</td>
+            <td class="num">370.00</td>
+            <td class="num down">-9.98%</td>
+            <td class="num vol-cell">713K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">7795</td>
+            <td>長廣</td>
+            <td class="num">279.50</td>
+            <td class="num down">-9.98%</td>
+            <td class="num vol-cell">472K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">3167</td>
+            <td>大量</td>
+            <td class="num">640.00</td>
+            <td class="num down">-9.99%</td>
+            <td class="num vol-cell">2.9M</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">6515</td>
+            <td>穎崴</td>
+            <td class="num">3,515.00</td>
+            <td class="num down">-9.99%</td>
+            <td class="num vol-cell">358K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">7610</td>
+            <td>聯友金屬-創</td>
+            <td class="num">775.00</td>
+            <td class="num down">-9.99%</td>
+            <td class="num vol-cell">420K</td>
+            <td>
+              —
+            </td>
+            <td>金融</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">2308</td>
+            <td>台達電</td>
+            <td class="num">1,080.00</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">16.7M</td>
+            <td>
+              —
+            </td>
+            <td>電源/AI</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">2312</td>
+            <td>金寶</td>
+            <td class="num">25.65</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">32.1M</td>
+            <td>
+              —
+            </td>
+            <td>金融</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">3532</td>
+            <td>台勝科</td>
+            <td class="num">184.50</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">2.4M</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">3653</td>
+            <td>健策</td>
+            <td class="num">4,590.00</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">540K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">4764</td>
+            <td>雙鍵</td>
+            <td class="num">92.70</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">790K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">5284</td>
+            <td>jpp-KY</td>
+            <td class="num">180.00</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">223K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">6449</td>
+            <td>鈺邦</td>
+            <td class="num">126.00</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">684K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">6805</td>
+            <td>富世達</td>
+            <td class="num">1,710.00</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">618K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">6908</td>
+            <td>宏碁遊戲-創</td>
+            <td class="num">27.00</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">118K</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">8046</td>
+            <td>南電</td>
+            <td class="num">675.00</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">7.7M</td>
+            <td>
+              —
+            </td>
+            <td>PCB</td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">8261</td>
+            <td>富鼎</td>
+            <td class="num">99.90</td>
+            <td class="num down">-10.00%</td>
+            <td class="num vol-cell">1.5M</td>
+            <td>
+              —
+            </td>
+            <td>其他</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+
+  
+  
+  <section>
+    <h2><span class="num">4</span>總體市場 Macro</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th class="num">數值</th><th class="num">變動</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td>WTI 原油</td>
+            <td class="num">81.94</td>
+            <td class="num up">+0.43%</td>
+          </tr>
+          
+          <tr>
+            <td>Brent 原油</td>
+            <td class="num">90.14</td>
+            <td class="num up">+0.28%</td>
+          </tr>
+          
+          <tr>
+            <td>黃金</td>
+            <td class="num">3,795.70</td>
+            <td class="num up">+0.29%</td>
+          </tr>
+          
+          <tr>
+            <td>美元指數 DXY</td>
+            <td class="num">104.71</td>
+            <td class="num up">+0.07%</td>
+          </tr>
+          
+          <tr>
+            <td>加元/美元</td>
+            <td class="num">0.70</td>
+            <td class="num down">-0.14%</td>
+          </tr>
+          
+          <tr>
+            <td>台幣/美元 (TWD) <span style="font-size:10px;color:var(--text-muted);">(TWD per USD)</span></td>
+            <td class="num">32.95</td>
+            <td class="num down">-0.27%</td>
+          </tr>
+          
+          <tr>
+            <td>比特幣 BTC</td>
+            <td class="num">47,405.80</td>
+            <td class="num up">+0.00%</td>
+          </tr>
+          
+          <tr>
+            <td>VIX 恐慌指數</td>
+            <td class="num">21.97</td>
+            <td class="num down">-5.55%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+    <p style="margin-top:12px;"><strong>🇺🇸 美股盤後：</strong>
+      Dow 50,569.23（<span class="up">+0.29%</span>）&nbsp;S&P 500 7,246.02（<span class="up">+0.33%</span>）&nbsp;Nasdaq 23,997.39（<span class="up">+0.72%</span>）&nbsp;
+    </p>
+    
+  </section>
+  
+
+  
+  
+  <section>
+    <h2><span class="num">5</span>今日結論</h2>
+    <div class="risk-box">
+      <h3>🚨 主要市場風險（5 項）</h3>
+      <ol><li>台股加權指數單日暴跌 5.07% 至 38,886.28 點，創下罕見的大規模殺盤，顯示系統性風險急遽升溫。</li><li>權值股台積電大跌 5.31% 至 2,140.00 元，拖累整體大盤支撐力道，電子類股資金有明顯撤出跡象。</li><li>多達數十檔個股如台達電、健策、奇鋐等亮燈跌停（跌幅 9.98% 至 10.00%），高價股與熱門族群流動性風險加劇。</li><li>台玻（1802.TW）在 94.9M 的高成交量下重挫 9.97%，顯示傳產權值股同樣面臨沈重多殺多賣壓。</li><li>台幣對美元匯率貶值 0.27% 報 32.95，匯市資金有進一步外流壓力，對外資動向構成負面影響。</li></ol>
+    </div>
+    <div class="watch-box">
+      <h3>👀 今日觀察重點（5 項）</h3>
+      <ul><li>觀察 38,886.28 點今日長黑 K 棒之後，明日指數能否在整數關卡附近止跌回穩。</li><li>密切追蹤台積電（2330.TW）能否在 2,140.00 元附近獲得支撐，避免權值股跌勢擴大。</li><li>檢視今日亮燈跌停的台達電（1,080.00 元）、健策（4,590.00 元）等高價指標股明日開盤的委賣張數與流動性變化。</li><li>關注台玻（1802.TW）在 94.9M 超高成交量後的籌碼換手情形，是否出現恐慌性拋售潮延續。</li><li>追蹤美股三大指數（Dow +0.29%、S&P 500 +0.33%、Nasdaq +0.72%）與 VIX 恐慌指數（21.97）的後續聯動效應。</li></ul>
+    </div>
+    <div class="suggest-box">
+      <h3>💡 簡短建議</h3>
+      <p>鑑於今日台股大跌 5.07% 且多檔個股跌停，市場恐慌情緒濃厚，操作上宜嚴控資金水位，切勿貿然搶短接刀，應靜待量縮止穩與技術面籌碼沈澱後再行評估。</p>
+    </div>
+  </section>
+  
+
+
+
+  
+  
+
+  
+  
+  <section>
+    <h2><span class="num">7</span>近期 IPO 追蹤</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>代號</th><th>公司名稱</th><th>上市日期</th><th>產業</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td class="ticker">7867</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">7710</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">6467</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">8908</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">7812</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">7855</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">2237</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">7689</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">7835</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+          <tr>
+            <td class="ticker">6947</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+  
+
+  
+  <section>
+    <h2><span class="num">8</span>資料來源</h2>
+    <div class="sources">
+      <a href="https://finance.yahoo.com" target="_blank">Yahoo Finance</a>
+      <a href="https://www.twse.com.tw" target="_blank">證交所 TWSE</a>
+      <a href="https://openapi.twse.com.tw" target="_blank">TWSE Open API</a>
+      
+      <a href="https://www.investing.com" target="_blank">Investing.com</a>
+    </div>
+    <p class="notice">⚠ 數據來自 yfinance 自動抓取與 TWSE Open API，分析文字由 Gemini AI 生成。本報告僅供個人參考，非投資建議。資料截至 2026/12/09 收盤。</p>
+  </section>
+
+
+  
+  <div style="margin-top:20px;padding:16px;background:rgba(255,107,107,0.06);border:1px solid rgba(255,107,107,0.15);border-radius:12px;">
+    <p style="font-size:11px;color:var(--text-muted);line-height:1.7;margin:0;">
+      <strong style="color:var(--red);">⚠ 免責聲明 Disclaimer</strong><br>
+      本報告內容由自動化程式抓取公開市場數據，分析文字由 AI（Google Gemini）生成，僅供個人學習與資訊參考之用，<strong>不構成任何形式之投資建議、證券分析或買賣推薦</strong>。<br><br>
+      本站作者不具備任何國家或地區之證券投資顧問資格（包括但不限於加拿大 BCSC 註冊顧問資格、台灣金管會核准之投資顧問業務資格）。所有技術指標（RSI、均線、成交量等）僅為客觀數據呈現，不代表任何買賣時機之判斷。<br><br>
+      投資有風險，過去績效不代表未來表現。讀者應自行研究並諮詢合格之專業財務顧問後再做出任何投資決策。對於因參考本報告內容所導致之任何損失，本站不承擔任何責任。<br><br>
+      <em>This report is auto-generated for informational purposes only and does not constitute investment advice. The author is not a licensed financial advisor in any jurisdiction. All investment decisions should be made after consulting qualified professionals. Past performance does not guarantee future results.</em>
+    </p>
+  </div>
+
+  <footer>
+    Auto-generated · 2026/12/09 · GitHub Actions + Gemini AI · Full edition
+  </footer>
+
+</div>
+</body>
+</html>
