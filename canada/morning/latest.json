@@ -13,10 +13,10 @@
   },
   "tsx": {
     "ticker": "^GSPTSE",
-    "price": 34845.69921875,
-    "change": -833.5,
-    "change_pct": -2.336095030860396,
-    "volume": 295300400
+    "price": 34813.359375,
+    "change": -32.33984375,
+    "change_pct": -0.09280870946793447,
+    "volume": 66098202
   },
   "filename": "daily-financial-brief-2026-12-11.html",
   "report_url": "https://jobimtg.github.io/daily-stock-reports/canada/morning/daily-financial-brief-2026-12-11.html"
