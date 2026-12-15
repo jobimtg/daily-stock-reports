@@ -1,23 +1,23 @@
 {
   "region": "full",
-  "date": "2026-12-14",
-  "date_str": "2026/12/14",
-  "weekday_zh": "週一",
-  "data_ref": "2026/12/11",
+  "date": "2026-12-15",
+  "date_str": "2026/12/15",
+  "weekday_zh": "週二",
+  "data_ref": "2026/12/14",
   "taiex": {
     "ticker": "^TWII",
-    "price": 37028.171875,
-    "change": 213.78125,
-    "change_pct": 0.5807002271954624,
+    "price": 36102.05859375,
+    "change": -926.11328125,
+    "change_pct": -2.501104522190241,
     "volume": 0
   },
   "tsx": {
     "ticker": "^GSPTSE",
-    "price": 34607.1796875,
-    "change": -104.8203125,
-    "change_pct": -0.301971400380272,
-    "volume": 43453018
+    "price": 34394.0,
+    "change": -318.0,
+    "change_pct": -0.9161097026964737,
+    "volume": 282691000
   },
-  "filename": "daily-financial-brief-2026-12-14.html",
-  "report_url": "https://jobimtg.github.io/daily-stock-reports/canada/morning/daily-financial-brief-2026-12-14.html"
+  "filename": "daily-financial-brief-2026-12-15.html",
+  "report_url": "https://jobimtg.github.io/daily-stock-reports/canada/morning/daily-financial-brief-2026-12-15.html"
 }
