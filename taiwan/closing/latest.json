@@ -1,17 +1,17 @@
 {
   "region": "tw_closing",
-  "date": "2026-12-14",
-  "date_str": "2026/12/14",
-  "weekday_zh": "週一",
-  "data_ref": "2026/12/14",
+  "date": "2026-12-15",
+  "date_str": "2026/12/15",
+  "weekday_zh": "週二",
+  "data_ref": "2026/12/15",
   "taiex": {
     "ticker": "^TWII",
-    "price": 37028.171875,
-    "change": 213.78125,
-    "change_pct": 0.5807002271954624,
+    "price": 36471.421875,
+    "change": -342.96875,
+    "change_pct": -0.9316159908595526,
     "volume": 0
   },
   "tsx": null,
-  "filename": "tw-closing-2026-12-14.html",
-  "report_url": "https://jobimtg.github.io/daily-stock-reports/taiwan/closing/tw-closing-2026-12-14.html"
+  "filename": "tw-closing-2026-12-15.html",
+  "report_url": "https://jobimtg.github.io/daily-stock-reports/taiwan/closing/tw-closing-2026-12-15.html"
 }
