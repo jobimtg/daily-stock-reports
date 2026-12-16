@@ -6,10 +6,10 @@
   "data_ref": "2026/12/15",
   "taiex": {
     "ticker": "^TWII",
-    "price": 37028.171875,
-    "change": 213.78125,
-    "change_pct": 0.5807002271954624,
-    "volume": 3228100
+    "price": 36866.51953125,
+    "change": -161.65234375,
+    "change_pct": -0.43656582424783835,
+    "volume": 0
   },
   "tsx": null,
   "filename": "tw-morning-2026-12-16.html",
