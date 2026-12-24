@@ -1,17 +1,17 @@
 {
   "region": "tw_morning",
-  "date": "2026-12-23",
-  "date_str": "2026/12/23",
-  "weekday_zh": "週三",
-  "data_ref": "2026/12/22",
+  "date": "2026-12-24",
+  "date_str": "2026/12/24",
+  "weekday_zh": "週四",
+  "data_ref": "2026/12/23",
   "taiex": {
     "ticker": "^TWII",
-    "price": 37271.12890625,
-    "change": -2249.5625,
-    "change_pct": -5.692113219568428,
-    "volume": 0
+    "price": 38667.48828125,
+    "change": -853.203125,
+    "change_pct": -2.158877020215973,
+    "volume": 3956000
   },
   "tsx": null,
-  "filename": "tw-morning-2026-12-23.html",
-  "report_url": "https://jobimtg.github.io/daily-stock-reports/taiwan/morning/tw-morning-2026-12-23.html"
+  "filename": "tw-morning-2026-12-24.html",
+  "report_url": "https://jobimtg.github.io/daily-stock-reports/taiwan/morning/tw-morning-2026-12-24.html"
 }
