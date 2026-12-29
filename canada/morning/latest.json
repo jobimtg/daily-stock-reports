@@ -6,10 +6,10 @@
   "data_ref": "2026/12/25",
   "taiex": {
     "ticker": "^TWII",
-    "price": 37870.33984375,
-    "change": -169.6796875,
-    "change_pct": -0.4460557318079387,
-    "volume": 0
+    "price": 38040.01953125,
+    "change": 768.890625,
+    "change_pct": 2.0629657527520306,
+    "volume": 3445000
   },
   "tsx": {
     "ticker": "^GSPTSE",
