@@ -6,17 +6,17 @@
   "data_ref": "2026/12/28",
   "taiex": {
     "ticker": "^TWII",
-    "price": 38774.44140625,
-    "change": 904.1015625,
-    "change_pct": 2.387360573552418,
-    "volume": 0
+    "price": 37870.33984375,
+    "change": -169.6796875,
+    "change_pct": -0.4460557318079387,
+    "volume": 2899500
   },
   "tsx": {
     "ticker": "^GSPTSE",
-    "price": 35459.0,
-    "change": -1.30078125,
-    "change_pct": -0.003668274722271396,
-    "volume": 38541921
+    "price": 35533.16015625,
+    "change": 72.859375,
+    "change_pct": 0.20546744780722542,
+    "volume": 249872673
   },
   "filename": "daily-financial-brief-2026-12-29.html",
   "report_url": "https://jobimtg.github.io/daily-stock-reports/canada/morning/daily-financial-brief-2026-12-29.html"
